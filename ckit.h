@@ -29,8 +29,11 @@
             map_free(m);
 
         3) String interning:
-           const char *a = sintern("hello");
-           const char *b = sintern("he" "llo");
+           const char* a = sintern("hello");
+		   char buf[64];
+		   strcpy(buf, "he");
+		   strcat(buf, "llo");
+           const char *b = sintern(buf);
            assert(a == b);
 
     Public domain - Do whatever you want with this code.
@@ -116,7 +119,7 @@ typedef struct Map
 
 // You can iterate over keys/vals as dense arrays. You may also swap elements in keys/vals
 // arrays freely using `map_swap(m, i, j)`. This is nice for implementing your own sorting on
-// these arrays, such as sorting the keys as lexicographic strings.
+// these arrays, such as implementing a priority queue.
 #define map_swap(m, key_index, val_index) map_swap_impl(map_ref(m), key_index, val_index)
 
 //--------------------------------------------------------------------------------------------------
